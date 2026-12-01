@@ -13,6 +13,7 @@ import AdEdit from "./Components/ads/AdEdit";
 import Users from "./Components/users/Users";
 import Profile from "./Components/users/Profile";
 import EditProfile from "./Components/users/EditProfile";
+import PublicRoute from "./Components/PublicRoute";
 import AboutWonderland from "./Components/AboutWonderland";
 import RockScissorsPaperPage from "./Games/RockScissorsPaper/RockScissorsPaper";
 import GuessNumberPage from "./Games/GuessNumber/GuessNumber";
@@ -247,33 +248,35 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/register"
-            element={
-              <Register
-                currentUser={currentUser}
-                error={error}
-                setError={setError}
-                onRegister={(user) => setCurrentUser(user)}
-                setUserCount={setUserCount}
-                setFlash={setFlash}
-              />
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <Login
-                currentUser={currentUser}
-                error={error}
-                setError={setError}
-                onLogin={(user) => setCurrentUser(user)}
-                youShouldLoginMessage={youShouldLoginMessage}
-                setYouShouldLoginMessage={setYouShouldLoginMessage}
-                setFlash={setFlash}
-              />
-            }
-          />
+          <Route element={<PublicRoute currentUser={currentUser} />}>
+            <Route
+              path="/register"
+              element={
+                <Register
+                  currentUser={currentUser}
+                  error={error}
+                  setError={setError}
+                  onRegister={(user) => setCurrentUser(user)}
+                  setUserCount={setUserCount}
+                  setFlash={setFlash}
+                />
+              }
+            />
+            <Route
+              path="/login"
+              element={
+                <Login
+                  currentUser={currentUser}
+                  error={error}
+                  setError={setError}
+                  onLogin={(user) => setCurrentUser(user)}
+                  youShouldLoginMessage={youShouldLoginMessage}
+                  setYouShouldLoginMessage={setYouShouldLoginMessage}
+                  setFlash={setFlash}
+                />
+              }
+            />
+          </Route>
           <Route
             path="/ads/:id"
             element={
